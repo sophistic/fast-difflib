@@ -1,0 +1,23 @@
+[package]
+name = "fast-difflib"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.86"
+description = "Drop-in replacement for Python's difflib: the same results, from a native core that stays fast on repetitive input"
+license = "MIT"
+publish = false
+
+[lib]
+name = "_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["python"]
+python = ["dep:pyo3"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["abi3-py310"], optional = true }
+
+[profile.release]
+lto = true
+codegen-units = 1
