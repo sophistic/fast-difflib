@@ -1,5 +1,7 @@
 # fast-difflib
 
+[![tests](https://github.com/sophistic/fast-difflib/actions/workflows/ci.yml/badge.svg)](https://github.com/sophistic/fast-difflib/actions/workflows/ci.yml)
+
 Python's `difflib`, with the same answers and without the waiting.
 
 `fast_difflib` is a drop-in replacement for the standard library's `difflib`. Its
@@ -186,7 +188,8 @@ That is the whole point of a drop-in, so most of the work went here.
   code, so even the nonsense cases agree. Subclasses that override `find_longest_match` are
   respected. Pickling and copying work.
 
-Tested on Python 3.10, 3.12, 3.13, 3.14 and 3.15 beta.
+Tested on Python 3.10, 3.12, 3.13, 3.14 and 3.15 beta; CI runs the suite on Linux, macOS and
+Windows.
 
 ```sh
 python -m unittest discover -s tests      # the test suite, a few seconds
